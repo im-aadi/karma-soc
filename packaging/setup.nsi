@@ -8,10 +8,10 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 BrandingText "KARMA SOC   /   Windows x64"
-VIProductVersion "1.14.1.0"
+VIProductVersion "1.15.0.0"
 VIAddVersionKey "ProductName" "KARMA SOC"
-VIAddVersionKey "ProductVersion" "1.14.1"
-VIAddVersionKey "FileVersion" "1.14.1"
+VIAddVersionKey "ProductVersion" "1.15.0"
+VIAddVersionKey "FileVersion" "1.15.0"
 VIAddVersionKey "FileDescription" "KARMA SOC Desktop Setup"
 VIAddVersionKey "LegalCopyright" "Copyright (c) 2027 im-aadi and KARMA SOC contributors"
 !define MUI_ICON "karma.ico"
@@ -62,7 +62,7 @@ Section "Desktop"
  CreateShortCut "$DESKTOP\KARMA SOC.lnk" "$INSTDIR\KarmaSOC.exe"
  CreateShortCut "$SMPROGRAMS\KARMA SOC.lnk" "$INSTDIR\KarmaSOC.exe"
  WriteRegStr HKCU "${APPKEY}" "DisplayName" "KARMA SOC Desktop"
- WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "1.14.1"
+ WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "1.15.0"
  WriteRegStr HKCU "${APPKEY}" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "${APPKEY}" "DisplayIcon" "$INSTDIR\KarmaSOC.exe"
  WriteRegStr HKCU "${APPKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

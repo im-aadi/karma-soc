@@ -3,10 +3,10 @@
 <p align="center">An open-source Windows security dashboard for investigating alerts, tracing app connections and managing firewall rules.</p>
 
 <p align="center">
-  <a href="https://github.com/im-aadi/karma-soc/releases/download/v1.14.1/KarmaSOC-Setup-1.14.1-x64.exe"><img src="docs/images/download-windows.svg" width="300" alt="Download KARMA SOC 1.14.1 for Windows x64"></a>
+  <a href="https://github.com/im-aadi/karma-soc/releases/download/v1.15.0/KarmaSOC-Setup-1.15.0-x64.exe"><img src="docs/images/download-windows.svg" width="300" alt="Download KARMA SOC 1.15.0 for Windows x64"></a>
 </p>
 <p align="center">
-  <a href="https://github.com/im-aadi/karma-soc/releases/tag/v1.14.1">v1.14.1 release notes</a> ·
+  <a href="https://github.com/im-aadi/karma-soc/releases/tag/v1.15.0">v1.15.0 release notes</a> ·
   <a href="#installation">Verify and install</a> ·
   <a href="docs/operations.md">Operator guide</a> ·
   <a href="LICENSE">ISC License</a>
@@ -44,13 +44,13 @@ Check when each sensor last reported, inspect Windows services and follow automa
 
 ## Installation
 
-1. Download the [Windows x64 installer](https://github.com/im-aadi/karma-soc/releases/download/v1.14.1/KarmaSOC-Setup-1.14.1-x64.exe) (63.6 MiB). The desktop app requires Microsoft Edge WebView2 Runtime.
+1. Download the [Windows x64 installer](https://github.com/im-aadi/karma-soc/releases/download/v1.15.0/KarmaSOC-Setup-1.15.0-x64.exe) (63.6 MiB). The desktop app requires Microsoft Edge WebView2 Runtime.
 2. **The installer is unsigned.** Open PowerShell in the download folder and check the file against the SHA-256 value below. Stop if the result is `False`.
 3. Review the ISC License in Setup, finish installation, launch **KARMA SOC** from Start and open **System Health** to check which sensors are available.
 
 ```powershell
-$expected = 'c35d1795d094201ad1be307eb71e7b990a29536a3cd6419a7a92b4a41c5d082b'
-(Get-FileHash .\KarmaSOC-Setup-1.14.1-x64.exe -Algorithm SHA256).Hash -eq $expected
+$expected = '96448f57bd6bac9af283a7d22550753a3aeddaa2ad19cf258c34e0914fe0f83d'
+(Get-FileHash .\KarmaSOC-Setup-1.15.0-x64.exe -Algorithm SHA256).Hash -eq $expected
 ```
 
 Windows Security log access, per-app bandwidth collection and boot protection may require separate setup. Firewall changes prompt for administrator approval. See the [operator guide](docs/operations.md) for permissions, background tasks and data retention.
