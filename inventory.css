@@ -40,7 +40,7 @@
   color: #bfcedd;
 }
 .inventory th:first-child {
-  width: 40%;
+  width: 30%;
 }
 .inventory td b,
 .inventory h3,
@@ -77,4 +77,50 @@
 }
 .inv-import label:focus-within {
   outline: 2px solid var(--accent);
+}
+
+.inventory th:last-child {
+  width: 36%;
+}
+.inv-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 16px;
+}
+.inv-summary span {
+  padding: 12px 16px;
+  border: 1px solid #283943;
+  border-radius: 12px;
+  flex: 1 1 140px;
+  font-size: 13px;
+}
+.inv-summary strong {
+  display: block;
+  color: var(--accent);
+  font-size: 22px;
+}
+.inv-tools select {
+  padding: 9px;
+  background: #131e28;
+  color: inherit;
+  border: 1px solid #354756;
+  border-radius: 8px;
+}
+.inventory summary {
+  cursor: pointer;
+}
+.inv-coverage {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+.inv-notices > div {
+  padding: 8px 0;
+  border-top: 1px solid #233440;
+}
+.inventory [data-risk="important"] {
+  color: #ff997c;
+}
+.inventory [data-risk="moderate"] {
+  color: #ffbd70;
 }

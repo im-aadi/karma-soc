@@ -2,9 +2,14 @@ import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
+import { localAssessment, reconcile } from "./app-advisories.mjs";
 const run = promisify(execFile);
 const script = readFileSync(
   new URL("./inventory.ps1", import.meta.url),
+  "utf8",
+);
+const metadata = readFileSync(
+  new URL("./update-metadata.ps1", import.meta.url),
   "utf8",
 );
 export function catalog(text) {
@@ -56,7 +61,7 @@ export function merge(rows) {
 }
 export async function inventory() {
   const options = { windowsHide: true, timeout: 55000, maxBuffer: 8000000 };
-  const [local, packages] = await Promise.allSettled([
+  const powershell = (code) =>
     run(
       join(
         process.env.SystemRoot,
@@ -66,10 +71,12 @@ export async function inventory() {
         "-NoProfile",
         "-NonInteractive",
         "-EncodedCommand",
-        Buffer.from(script, "utf16le").toString("base64"),
+        Buffer.from(code, "utf16le").toString("base64"),
       ],
       options,
-    ),
+    );
+  const [local, packages, patches, assessment] = await Promise.allSettled([
+    powershell(script),
     run(
       join(process.env.LOCALAPPDATA, "Microsoft/WindowsApps/winget.exe"),
       [
@@ -83,6 +90,8 @@ export async function inventory() {
       ],
       options,
     ),
+    powershell(metadata),
+    localAssessment(),
   ]);
   const native =
     local.status === "fulfilled"
@@ -99,7 +108,34 @@ export async function inventory() {
   if (!native.length) warnings.push("Windows inventory unavailable.");
   if (!known.length)
     warnings.push("WinGet catalog unavailable. Update status is unknown.");
-  return { time: Date.now(), warnings, apps: merge([...known, ...native]) };
+  let updates = [];
+  try {
+    const values = JSON.parse(patches.value.stdout);
+    if (!Array.isArray(values)) throw Error();
+    updates = values;
+  } catch {
+    warnings.push(
+      "Windows Update metadata unavailable. Patch coverage is incomplete.",
+    );
+  }
+  const report = assessment.value || { rows: [], invalid: true };
+  if (report.invalid)
+    warnings.push(
+      "Could not read the local Defender assessment. Use a complete JSON export up to 8 MB and 20,000 rows.",
+    );
+  const result = reconcile(merge([...known, ...native]), updates, report);
+  if (result.unmatched)
+    warnings.push(
+      result.unmatched +
+        " local report entries lacked a unique app, vendor and version match.",
+    );
+  return {
+    time: Date.now(),
+    warnings,
+    ...result,
+    assessmentTime: report.modified,
+    schema: 2,
+  };
 }
 export function inventoryAPI(db, host) {
   db.exec(

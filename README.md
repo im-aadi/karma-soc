@@ -40,7 +40,7 @@ Check when each sensor last reported, inspect Windows services and follow automa
 
 ![System Health showing sensor status and background services](docs/images/health.png)
 
-**Check app updates** lists upgrades available through WinGet. An available upgrade alone does not establish a vulnerability. **Open JSON report** displays advisory and severity details from a report you supply.
+**Third-party app security** pairs installed apps with pending Windows Update notices and existing Defender for Endpoint findings. Search by CVE, filter by severity and review suggested fixes alongside WinGet upgrades. [Coverage and report setup](docs/operations.md#system-health-and-software-maintenance)
 
 ## Installation
 

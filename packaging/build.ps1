@@ -12,7 +12,7 @@ Copy-Item "$wv\NOTICE.txt" "$dir\licenses\WebView2-Notice.txt"
 if($LASTEXITCODE){throw 'Desktop build failed'}
 & $csc /nologo /target:winexe /platform:x64 /optimize+ /win32icon:packaging\karma.ico "/out:$agent\KarmaTray.exe" KarmaTray.cs
 if($LASTEXITCODE){throw 'Tray build failed'}
-Copy-Item 'C:\Program Files\nodejs\node.exe',server.mjs,inventory.mjs,inventory.ps1,system-health.mjs,device-check.ps1,startup.mjs,installed-apps.ps1,program-picker.mjs,app-rules.mjs,trusted.mjs,history.mjs,background.mjs,sensor-health.mjs,guard.mjs,geo.mjs,apps.mjs,firewall.mjs,network.mjs,collect.ps1,network.ps1,city.mmdb -Destination $agent
+Copy-Item 'C:\Program Files\nodejs\node.exe',server.mjs,inventory.mjs,inventory.ps1,app-advisories.mjs,update-metadata.ps1,system-health.mjs,device-check.ps1,startup.mjs,installed-apps.ps1,program-picker.mjs,app-rules.mjs,trusted.mjs,history.mjs,background.mjs,sensor-health.mjs,guard.mjs,geo.mjs,apps.mjs,firewall.mjs,network.mjs,collect.ps1,network.ps1,city.mmdb -Destination $agent
 New-Item -ItemType Directory -Force "$agent\packaging\sound" | Out-Null
 Copy-Item packaging\sound\Karma-Startup.wav "$agent\packaging\sound"
 Copy-Item dist\index.html "$agent\dist"
