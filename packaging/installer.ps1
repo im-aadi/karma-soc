@@ -8,6 +8,7 @@ foreach($mod in ($mods | Sort-Object -Unique)){
  }
 }
 $notices | Set-Content -Encoding UTF8 "$dir\licenses\frontend.txt"
+Copy-Item -LiteralPath "$PSScriptRoot\..\LICENSE" -Destination "$dir\licenses\KARMA-SOC.txt"
 $base=(Resolve-Path $dir).Path
 $lines=foreach($file in Get-ChildItem $base -Recurse -File){
  'Delete "$INSTDIR'+$file.FullName.Substring($base.Length)+'"'

@@ -1,6 +1,6 @@
 <p align="center"><img src="packaging/karma.png" width="100" alt="KARMA SOC owl"></p>
 <h1 align="center">KARMA SOC</h1>
-<p align="center">A local Windows security dashboard for investigating alerts, tracing app connections and managing firewall rules.</p>
+<p align="center">An open-source Windows security dashboard for investigating alerts, tracing app connections and managing firewall rules.</p>
 
 <p align="center">
   <a href="https://github.com/im-aadi/karma-soc/releases/download/v1.14.0/KarmaSOC-Setup-1.14.0-x64.exe"><img src="docs/images/download-windows.svg" width="300" alt="Download KARMA SOC 1.14.0 for Windows x64"></a>
@@ -8,7 +8,8 @@
 <p align="center">
   <a href="https://github.com/im-aadi/karma-soc/releases/tag/v1.14.0">v1.14.0 release notes</a> ·
   <a href="#installation">Verify and install</a> ·
-  <a href="docs/operations.md">Operator guide</a>
+  <a href="docs/operations.md">Operator guide</a> ·
+  <a href="LICENSE">ISC License</a>
 </p>
 
 ![Security overview showing event counts, open alerts and network traffic](docs/images/overview.png)
@@ -69,3 +70,9 @@ npm.cmd start
 Open [the local dashboard](http://127.0.0.1:4173). Keep the server on loopback. Local databases and exports can contain IP addresses, application names and filenames.
 
 For map coordinates, follow the [City Lite setup instructions](docs/operations.md#connection-map). The desktop installer includes the database. Natural Earth supplies the map geometry via world-atlas. IP geolocation data comes from [DB-IP City Lite](https://db-ip.com/db/download/ip-to-city-lite) ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)).
+
+## License
+
+KARMA SOC is available under the [ISC License](LICENSE). You can use, modify and distribute the software, including commercially, as long as you keep the copyright and permission notices in all copies.
+
+Third-party components and datasets retain their own licenses. See the [operator guide](docs/operations.md) for credits and data sources.
