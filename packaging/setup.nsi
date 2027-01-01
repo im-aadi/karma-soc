@@ -8,12 +8,12 @@ RequestExecutionLevel user
 SetCompressor /SOLID lzma
 SetCompressorDictSize 32
 BrandingText "KARMA SOC   /   Windows x64"
-VIProductVersion "1.14.0.0"
+VIProductVersion "1.14.1.0"
 VIAddVersionKey "ProductName" "KARMA SOC"
-VIAddVersionKey "ProductVersion" "1.14.0"
-VIAddVersionKey "FileVersion" "1.14.0"
+VIAddVersionKey "ProductVersion" "1.14.1"
+VIAddVersionKey "FileVersion" "1.14.1"
 VIAddVersionKey "FileDescription" "KARMA SOC Desktop Setup"
-VIAddVersionKey "LegalCopyright" "KARMA SOC"
+VIAddVersionKey "LegalCopyright" "Copyright (c) 2027 im-aadi and KARMA SOC contributors"
 !define MUI_ICON "karma.ico"
 !define MUI_UNICON "karma.ico"
 !define MUI_ABORTWARNING
@@ -22,6 +22,10 @@ VIAddVersionKey "LegalCopyright" "KARMA SOC"
 !define MUI_FINISHPAGE_RUN "$INSTDIR\KarmaSOC.exe"
 !define MUI_FINISHPAGE_RUN_TEXT "Open KARMA SOC"
 !insertmacro MUI_PAGE_WELCOME
+!define MUI_LICENSEPAGE_BUTTON "Next >"
+!define MUI_LICENSEPAGE_TEXT_TOP "KARMA SOC is open source under the ISC License."
+!define MUI_LICENSEPAGE_TEXT_BOTTOM "Setup saves a copy in the licenses folder. Third-party components retain their own licenses."
+!insertmacro MUI_PAGE_LICENSE "..\LICENSE"
 !insertmacro MUI_PAGE_INSTFILES
 !insertmacro MUI_PAGE_FINISH
 !define MUI_UNCONFIRMPAGE_TEXT_TOP "Remove the KARMA SOC desktop app and shortcuts? Event history, existing monitoring tasks and firewall rules will remain."
@@ -58,7 +62,7 @@ Section "Desktop"
  CreateShortCut "$DESKTOP\KARMA SOC.lnk" "$INSTDIR\KarmaSOC.exe"
  CreateShortCut "$SMPROGRAMS\KARMA SOC.lnk" "$INSTDIR\KarmaSOC.exe"
  WriteRegStr HKCU "${APPKEY}" "DisplayName" "KARMA SOC Desktop"
- WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "1.14.0"
+ WriteRegStr HKCU "${APPKEY}" "DisplayVersion" "1.14.1"
  WriteRegStr HKCU "${APPKEY}" "InstallLocation" "$INSTDIR"
  WriteRegStr HKCU "${APPKEY}" "DisplayIcon" "$INSTDIR\KarmaSOC.exe"
  WriteRegStr HKCU "${APPKEY}" "UninstallString" '"$INSTDIR\Uninstall.exe"'

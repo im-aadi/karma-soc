@@ -13,8 +13,8 @@ using Microsoft.Web.WebView2.Core;
 [assembly: AssemblyTitle("KARMA SOC")]
 [assembly: AssemblyProduct("KARMA SOC")]
 [assembly: AssemblyDescription("KARMA SOC - Security operations dashboard")]
-[assembly: AssemblyVersion("1.14.0.0")]
-[assembly: AssemblyFileVersion("1.14.0.0")]
+[assembly: AssemblyVersion("1.14.1.0")]
+[assembly: AssemblyFileVersion("1.14.1.0")]
 partial class KarmaWindow:Form{
  const string Origin="http://127.0.0.1:4173/";
  static readonly string Root=AppDomain.CurrentDomain.BaseDirectory;
