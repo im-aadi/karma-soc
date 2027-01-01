@@ -1,0 +1,80 @@
+.inv-tools {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 13px;
+  margin: 16px 0;
+}
+.inv-tools input {
+  margin-left: auto;
+  max-width: 100%;
+}
+.inv-tools button[aria-pressed="true"] {
+  background: #173a36;
+}
+.inventory .inv-scroll {
+  max-height: 330px;
+  overflow: auto;
+  scrollbar-width: thin;
+  margin-top: 12px;
+}
+.inventory table {
+  table-layout: fixed;
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  text-align: left;
+}
+.inventory :is(th, td) {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  padding: 11px 10px;
+  border-bottom: 1px solid #233440;
+}
+.inventory th {
+  position: sticky;
+  top: 0;
+  background: #16222e;
+  color: #bfcedd;
+}
+.inventory th:first-child {
+  width: 40%;
+}
+.inventory td b,
+.inventory h3,
+.inv-tools b {
+  color: #edf4fa;
+}
+.inventory td div {
+  font-size: 12px;
+  margin-top: 3px;
+}
+.inventory .inv-new {
+  color: var(--accent);
+}
+.inventory :is([data-risk="critical"], [data-risk="high"]) {
+  color: #ff8395;
+}
+.inventory [data-risk="medium"] {
+  color: #ffbd70;
+}
+.inv-import {
+  margin-top: 20px;
+}
+.inv-import label {
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+.inv-import input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  width: 100%;
+  cursor: pointer;
+}
+.inv-import label:focus-within {
+  outline: 2px solid var(--accent);
+}

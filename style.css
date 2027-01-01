@@ -1,0 +1,653 @@
+@import "@fontsource-variable/manrope/index.css";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "tailwindcss";
+:root {
+  color-scheme: dark;
+  background: #070c14;
+  color: #9facbf;
+  font:
+    14px "Segoe UI",
+    sans-serif;
+  --cyan: #32e2ed;
+  --edge: #202d40;
+}
+body {
+  background: radial-gradient(ellipse at 20% 0%, #0b202d, transparent 47%);
+  min-height: 100vh;
+}
+header,
+section,
+nav,
+.brand,
+label,
+a,
+.ringbox {
+  display: flex;
+  align-items: center;
+}
+header,
+section {
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+header {
+  background: #090f19;
+  border-bottom: 1px solid var(--edge);
+  padding: 0 var(--inset);
+  min-height: 72px;
+}
+.brand {
+  color: white;
+  font-weight: 800;
+  letter-spacing: 2px;
+  gap: 8px;
+  font-size: 19px;
+}
+.brand svg,
+.brand b,
+.on,
+.more,
+a {
+  color: var(--cyan);
+}
+nav {
+  gap: 28px;
+  align-self: stretch;
+}
+button,
+a,
+select {
+  cursor: pointer;
+}
+nav button {
+  border-bottom: 2px solid transparent;
+}
+.on {
+  border-color: currentColor;
+}
+button:hover {
+  color: white;
+}
+select,
+label,
+a,
+.resolve {
+  border: 1px solid #2a394e;
+  background: #101a29;
+  border-radius: 8px;
+  padding: 9px 13px;
+  gap: 9px;
+  font-size: 13px;
+}
+a,
+.resolve {
+  background: #0c303b;
+  border-color: #17606d;
+  color: var(--cyan);
+}
+input {
+  width: 135px;
+}
+main {
+  width: 100%;
+  margin: auto;
+  padding: 32px 0;
+}
+h1,
+h2,
+strong,
+b {
+  color: #eff6ff;
+  font-weight: 600;
+}
+h1 {
+  font-size: 29px;
+  letter-spacing: -0.8px;
+}
+small,
+.heading {
+  font: 11px monospace;
+  letter-spacing: 1px;
+}
+small {
+  color: #a599ff;
+}
+.stats,
+.charts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 17px;
+  margin: 21px 0;
+}
+.charts {
+  grid-template-columns: 1.9fr 1fr;
+}
+article,
+dialog {
+  background: linear-gradient(125deg, #101a29, #0c1420);
+  border: 1px solid var(--edge);
+  border-radius: 14px;
+  padding: 21px;
+  min-width: 0;
+}
+strong {
+  display: block;
+  font-size: 31px;
+  margin-top: 10px;
+}
+h2 {
+  font-size: 17px;
+}
+article > section {
+  margin-bottom: 16px;
+}
+.ringbox {
+  gap: 9%;
+  height: 214px;
+}
+.ring,
+.ring div {
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  text-align: center;
+}
+.ring {
+  width: 46%;
+  aspect-ratio: 1;
+}
+.ring div {
+  position: absolute;
+  inset: 10%;
+  background: #0e1725;
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  gap: 3px;
+}
+.ring {
+  position: relative;
+}
+.ringbox section {
+  margin: 15px 0;
+}
+.line {
+  display: grid;
+  grid-template-columns: 14% 16% 32% 19% 15% auto;
+  align-items: center;
+  width: 100%;
+  min-width: 670px;
+  text-align: left;
+  border-top: 1px solid var(--edge);
+  padding: 13px 6px;
+  font-size: 13px;
+}
+.heading {
+  font-size: 11px;
+  color: #8193af;
+}
+button.line:hover {
+  background: #142135;
+}
+em {
+  width: max-content;
+  padding: 4px 10px;
+  border-radius: 6px;
+  font: 600 12px "Segoe UI";
+}
+.more,
+p {
+  margin-top: 18px;
+}
+dialog {
+  margin: auto;
+  width: min(410px, 94%);
+  overflow-wrap: anywhere;
+}
+dialog::backdrop {
+  background: #02060bcc;
+  backdrop-filter: blur(5px);
+}
+dialog h2,
+.resolve {
+  margin-top: 20px;
+}
+@media (max-width: 1000px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ring {
+    max-width: 180px;
+  }
+}
+@media (max-width: 720px) {
+  nav {
+    order: 3;
+    width: 100%;
+    height: 42px;
+  }
+  header {
+    padding-top: 14px;
+  }
+  .stats {
+    gap: 9px;
+  }
+  article {
+    padding: 13px;
+  }
+  .stats article {
+    font-size: 12px;
+  }
+  .brand {
+    font-size: 15px;
+  }
+  main {
+    padding-top: 18px;
+  }
+  h1 {
+    font-size: 24px;
+  }
+}
+
+:root {
+  font-family: "Manrope Variable", sans-serif;
+  --edge: #262c38;
+  --cyan: #50e3cc;
+  background: #090c12;
+  color: #a9b2c3;
+  font-weight: 500;
+}
+body {
+  background: radial-gradient(
+    ellipse 65% 450px at 10% 0%,
+    #10242680,
+    transparent
+  );
+}
+header {
+  background: #0d1017;
+  min-height: 76px;
+}
+.brand {
+  letter-spacing: 2.6px;
+  font-weight: 850;
+  font-size: 20px;
+}
+.brand svg {
+  margin-right: 4px;
+}
+.brand b {
+  font-size: 11px;
+  letter-spacing: 1px;
+  border: 1px solid #27574e;
+  border-radius: 5px;
+  background: #11322f;
+  padding: 2px 5px;
+}
+nav button,
+.source,
+small {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+nav button {
+  font-weight: 650;
+  font-size: 13px;
+  position: relative;
+}
+nav .on:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 10%;
+  width: 80%;
+  height: 4px;
+  box-shadow: 0 0 19px #50e3cc66;
+}
+.source,
+select,
+label,
+a,
+.resolve {
+  border-radius: 9px;
+  background: #151923;
+  border-color: #303643;
+  font-weight: 600;
+}
+.source {
+  padding-left: 13px;
+  border: 1px solid #303643;
+  gap: 0;
+}
+.source select {
+  background: transparent;
+  border: none;
+  padding-left: 8px;
+  color: #e2e8f4;
+}
+option {
+  background: #151923;
+}
+header .source {
+  color: #b39bfd;
+}
+a,
+.resolve {
+  background: #5be6d0;
+  color: #062923;
+  font-weight: 800;
+  border: 0;
+  padding-inline: 18px;
+}
+a:hover,
+.resolve:hover {
+  color: #062923;
+  background: #90f9e9;
+}
+small,
+.heading,
+code,
+.line em {
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+  letter-spacing: 0.6px;
+}
+small {
+  margin-top: 6px;
+  color: #97a5b8;
+}
+small svg {
+  color: var(--cyan);
+}
+h1 {
+  letter-spacing: -1.1px;
+  font-weight: 750;
+  font-size: 30px;
+}
+h2 {
+  letter-spacing: -0.35px;
+  font-weight: 700;
+}
+article,
+dialog {
+  background: linear-gradient(115deg, #141924, #10141d);
+  box-shadow:
+    0 6px 20px #0001,
+    inset 0 1px #ffffff03;
+  border-radius: 16px;
+}
+.stats article {
+  background:
+    radial-gradient(
+      ellipse at 100% 120%,
+      color-mix(in srgb, var(--accent) 9%, transparent),
+      transparent 75%
+    ),
+    #121721;
+  position: relative;
+  transition: border-color 0.2s;
+}
+.stats article:hover {
+  border-color: color-mix(in srgb, var(--accent) 48%, var(--edge));
+}
+.stats article > div {
+  justify-content: start;
+  gap: 11px;
+  font-weight: 650;
+  font-size: 13px;
+  color: #c5cddb;
+}
+.stats .karma-icon {
+  order: -1;
+  box-sizing: content-box;
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  padding: 7px;
+  border-radius: 9px;
+  width: 17px;
+  height: 17px;
+}
+.spark {
+  position: absolute;
+  right: 7%;
+  bottom: 19px;
+  width: 43%;
+  max-height: 48px;
+}
+strong {
+  font-size: 34px;
+  font-weight: 720;
+  line-height: 1.2;
+  margin-top: 14px;
+}
+strong span {
+  letter-spacing: -1px;
+}
+.charts {
+  grid-template-columns: 1.85fr minmax(380px, 1fr);
+}
+.charts section > span {
+  font-size: 12px;
+}
+.ringbox {
+  height: 230px;
+  gap: 7%;
+}
+.ring {
+  width: 47%;
+  box-shadow: 0 0 32px #50e3cc0a;
+  transform: rotate(-45deg);
+}
+.ring div {
+  transform: rotate(45deg);
+  inset: 8%;
+  background: #121721;
+  font-size: 29px;
+  font-weight: 750;
+}
+.ring small {
+  justify-content: center;
+  margin: 0;
+}
+.ringbox section {
+  gap: 8px;
+  display: grid;
+  grid-template-columns: 1fr auto 37px;
+  margin: 20px 0;
+}
+.ringbox code {
+  text-align: right;
+  color: #8995aa;
+}
+.line {
+  padding: 15px 8px;
+  transition: background 0.2s;
+}
+.line.heading {
+  background: #ffffff03;
+  padding: 11px 8px;
+  color: #97a3b8;
+}
+.line em {
+  padding-inline: 10px;
+  font-size: 12px;
+  letter-spacing: 0;
+}
+.line em:before,
+.pending:before,
+.closed:before,
+.logged:before {
+  content: "";
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 100%;
+  background: currentColor;
+  margin: 0 7px 2px 0;
+}
+.pending {
+  color: #ffbc75;
+}
+.closed {
+  color: var(--cyan);
+}
+.line code {
+  font-size: 12px;
+}
+@media (max-width: 1020px) {
+  .charts {
+    grid-template-columns: 1fr;
+  }
+  .ring {
+    max-width: 185px;
+  }
+  .stats {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (max-width: 760px) {
+  header {
+    padding-top: 15px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    height: 46px;
+    gap: 0;
+    justify-content: space-between;
+  }
+  nav button {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .brand {
+    font-size: 16px;
+    gap: 5px;
+  }
+  .brand svg {
+    width: 27px;
+  }
+  header .source {
+    padding-left: 7px;
+  }
+  .stats article > div {
+    font-size: 12px;
+    gap: 6px;
+  }
+  .spark {
+    width: 39%;
+    bottom: 14px;
+  }
+  strong {
+    font-size: 27px;
+  }
+  .ringbox {
+    height: 180px;
+    gap: 5%;
+  }
+  .ring {
+    width: 42%;
+  }
+  .ringbox section {
+    gap: 3px;
+    grid-template-columns: 1fr auto 31px;
+  }
+  .line {
+    min-width: 0;
+    grid-template-columns: 1fr auto 18px;
+    gap: 6px;
+  }
+  .line.heading,
+  .line > span:nth-child(4),
+  .line em:before {
+    display: none;
+  }
+  .line b {
+    grid-area: 1/1;
+  }
+  .line code {
+    grid-area: 2/1;
+  }
+  .line svg {
+    grid-area: 1/3/3/4;
+  }
+  .line em {
+    justify-self: end;
+  }
+  .line span {
+    text-align: right;
+    font-size: 11px;
+  }
+  .line em {
+    font-size: 10px;
+  }
+  input {
+    width: 105px;
+  }
+  select,
+  label {
+    font-size: 12px;
+    padding: 9px;
+  }
+  h1 {
+    font-size: 26px;
+  }
+}
+.telemetry,
+.feeds {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-size: 12px;
+}
+.telemetry {
+  color: var(--cyan);
+}
+.telemetry span {
+  font: 12px "IBM Plex Mono";
+  color: #cad2e0;
+}
+.feeds {
+  margin: 20px 0;
+  color: #bdc9d8;
+}
+.feeds span:before {
+  content: "";
+  display: inline-block;
+  border-radius: 100%;
+  width: 7px;
+  height: 7px;
+  background: var(--cyan);
+  margin-right: 7px;
+}
+.feeds .unavailable {
+  color: #ffbc75;
+}
+.feeds .unavailable:before {
+  background: currentColor;
+}
+.feeds code {
+  margin-left: auto;
+  color: #9dacbf;
+}
+.line b,
+dialog p {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .telemetry {
+    gap: 7px;
+  }
+  .feeds code {
+    margin-left: 0;
+  }
+  header {
+    flex-wrap: wrap;
+  }
+}

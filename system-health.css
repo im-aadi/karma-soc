@@ -1,0 +1,173 @@
+.health-grid {
+  display: grid;
+  gap: var(--gap);
+  grid-template-columns: minmax(0, 1fr);
+}
+.health-grid article {
+  min-width: 0;
+}
+.health-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.health-pair[data-stale="true"] {
+  opacity: 0.6;
+}
+.health-grid h2,
+.health-grid .rulebtn,
+.health-strip,
+.health-bar,
+.health-item,
+.health-tabs,
+.health-summary {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.health-grid h2 {
+  margin: 0;
+  color: #e7edf9;
+}
+.health-grid h2 svg,
+.health-strip b {
+  color: var(--accent);
+}
+.health-bar,
+.health-item {
+  justify-content: space-between;
+}
+.health-strip,
+.health-summary {
+  gap: 10px 22px;
+  color: #afc2d5;
+  font-size: 13px;
+}
+.health-grid p {
+  font-size: 13px;
+  color: #acbdce;
+  line-height: 1.55;
+  margin: 9px 0;
+}
+.health-summary {
+  margin: 16px 0;
+}
+.health-results {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  align-items: start;
+}
+.health-results details {
+  background: #0c131d;
+  border: 1px solid #243142;
+  border-radius: 8px;
+  padding: 12px;
+  font-size: 13px;
+  overflow-wrap: anywhere;
+  color: #e3eaf4;
+}
+.health-results summary {
+  cursor: pointer;
+}
+.health-results summary span {
+  float: right;
+  margin-left: 8px;
+}
+.health-grid [data-value] {
+  font-size: 12px;
+  line-height: 1.6;
+  font-weight: 650;
+  color: #ffbb7a;
+}
+.health-grid
+  :is(
+    [data-value="Pass"],
+    [data-value="Online"],
+    [data-value="Running"],
+    [data-value="On"]
+  ) {
+  color: var(--accent);
+}
+.health-grid :is([data-value="Unknown"], [data-value="Learning"]) {
+  color: #a3b7ca;
+}
+.health-list h2,
+.health-tabs {
+  margin-bottom: 14px;
+}
+.health-item {
+  border-top: 1px solid #273240;
+  padding: 12px 0;
+  color: #d3dfeb;
+  font-size: 14px;
+}
+.health-item p {
+  margin: 3px 0 0;
+  font-size: 12px;
+}
+.health-item span:before {
+  content: "";
+  display: inline-block;
+  background: currentColor;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  margin-right: 7px;
+}
+.health-tabs {
+  margin-top: 16px;
+}
+.health-tabs [aria-pressed="true"] {
+  background: #133630;
+  border-color: #50e3cc;
+}
+.health-log input {
+  max-width: 100%;
+}
+.health-scroll {
+  max-height: 340px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.health-scroll > div {
+  display: grid;
+  grid-template-columns: 190px 175px 1fr;
+  gap: 10px;
+  font-size: 13px;
+  padding: 13px 0;
+  border-top: 1px solid #25313d;
+  color: #b5c6d8;
+  overflow-wrap: anywhere;
+}
+.health-scroll b {
+  color: #e6edf5;
+  text-transform: capitalize;
+}
+@media (min-width: 1141px) and (max-width: 1510px) {
+  header .telemetry span {
+    display: none;
+  }
+  header nav {
+    gap: 12px;
+  }
+  header nav button {
+    font-size: 13px;
+  }
+}
+@media (max-width: 990px) {
+  .health-results {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .health-pair,
+  .health-results,
+  .health-scroll > div {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .health-scroll > div {
+    gap: 4px;
+  }
+}

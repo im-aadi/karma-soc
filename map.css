@@ -1,0 +1,424 @@
+.world .geohead,
+.world .geotools,
+.world .geofilters,
+.world .peer-title,
+.world .peer-line,
+.world .geo-key {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.world .geohead,
+.world .peer-title,
+.world .peer-line {
+  justify-content: space-between;
+}
+.world .geostatus {
+  font-size: 12px;
+  color: #acbccc;
+  margin-top: 7px;
+}
+.geostatus span {
+  color: #ffc383;
+  margin-right: 5px;
+}
+.geostatus span[data-live="true"] {
+  color: var(--accent);
+}
+.geostatus span:before,
+.geo-key span:before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  margin-right: 6px;
+  background: currentColor;
+  vertical-align: 1px;
+}
+.world .geotools button,
+.world .geofilters :is(input, select, button) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  border: 1px solid #303e4b;
+  border-radius: 8px;
+  color: #d2e1ed;
+  font-size: 13px;
+  height: 36px;
+  background: #101822;
+  padding: 0 11px;
+  max-width: 100%;
+  min-width: 0;
+}
+.world .geotools button:hover,
+.world .geofilters button:hover,
+.world .geotools button[aria-pressed="true"],
+.world .zoom-bar button:hover {
+  background: #153430;
+  color: var(--accent);
+}
+.world .geofilters {
+  margin: 18px 0 14px;
+}
+.world .geofilters input {
+  flex: 1 1 210px;
+  width: auto;
+}
+.world .geofilters select {
+  max-width: min(210px, 100%);
+}
+.world .geofilters .flagbtn[aria-pressed="true"] {
+  color: #ffba69;
+  border-color: #c68847;
+  background: #30251f;
+}
+.world .geofilters .clear-map {
+  color: var(--accent);
+  border: 0;
+  background: transparent;
+}
+.world .geo-note {
+  font-size: 13px;
+  color: #efbd83;
+  margin: 0 0 12px;
+}
+.world .geolayout {
+  grid-template-columns: minmax(0, 2.25fr) minmax(280px, 1fr);
+  align-items: stretch;
+}
+.world .geo-left {
+  min-width: 0;
+}
+.world .atlas {
+  position: relative;
+  background: radial-gradient(ellipse at 50% 40%, #102835, #09111a 80%);
+  display: block;
+}
+.world .atlas .earth {
+  display: block;
+  width: 100%;
+  aspect-ratio: 900/460;
+  user-select: none;
+}
+.world .zoom-bar,
+.world .location-tip,
+.world .empty-map {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: #0b141ff2;
+  border: 1px solid #324858;
+  border-radius: 8px;
+  overflow: hidden;
+  font-size: 12px;
+  color: #c5dbe6;
+}
+.world .zoom-bar {
+  bottom: 10px;
+  left: 10px;
+}
+.zoom-bar button {
+  height: 32px;
+  min-width: 34px;
+  font-size: 19px;
+}
+.zoom-bar button + button {
+  border-left: 1px solid #304451;
+}
+.zoom-bar button:last-child {
+  font-size: 12px;
+  color: var(--accent);
+  min-width: 42px;
+}
+.world :is(.zoom-bar, .geotools) button:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+.world .location-tip,
+.world .empty-map {
+  pointer-events: none;
+  padding: 8px 12px;
+  gap: 6px;
+}
+.world .location-tip {
+  top: 10px;
+  left: 10px;
+  max-width: 95%;
+}
+.location-tip b,
+.world .peer b,
+.world .peer-title b {
+  color: #e5eff9;
+}
+.world .empty-map {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: max-content;
+  max-width: 90%;
+}
+.world .geo-key {
+  padding-top: 12px;
+  font-size: 12px;
+  color: #afc1d0;
+  gap: 14px;
+}
+.geo-key span:first-child:before {
+  background: #50e3cc;
+}
+.geo-key span:nth-child(2):before {
+  background: #ffba69;
+}
+.geo-key span:nth-child(3):before {
+  background: #ff7884;
+}
+.geo-key em {
+  margin-left: auto;
+  font-style: normal;
+}
+.world .geo-right {
+  display: flex;
+  min-height: 0;
+  min-width: 0;
+  flex-direction: column;
+  border: 1px solid var(--edge);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0d141e;
+}
+.world .peer-title {
+  font-size: 13px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--edge);
+  background: #15212d;
+}
+.peer-title button {
+  color: var(--accent);
+}
+.world .geo-right .peerpanel {
+  height: 0;
+  flex: 1;
+  min-height: 180px;
+  scrollbar-width: thin;
+}
+.world .peerpanel .peer,
+.world .peerpanel p {
+  padding: 12px 14px;
+}
+.world .peerpanel .peer:hover {
+  background: #12232b;
+}
+.world .peerpanel .peer-line {
+  font-size: 12px;
+  gap: 6px;
+  color: #a9b7cc;
+}
+.world .peer-line b {
+  font-size: 14px;
+}
+.world .peer-line .geo-place {
+  color: #bccfde;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.world .geo-place:enabled:hover {
+  color: var(--accent);
+  text-decoration: underline;
+}
+.world .peerpanel .peer[data-alert="2"] strong {
+  color: #ff7884;
+}
+.world .peerpanel .rulebtn {
+  padding: 4px 10px;
+}
+.world dialog.geo-dialog {
+  width: 96vw;
+  max-width: 96vw;
+  max-height: 94vh;
+  overflow: auto;
+  padding: clamp(14px, 2vw, 30px);
+  margin: auto;
+  color: #b3c3d1;
+  background: #0f151f;
+}
+body:has(.geo-dialog[open]) {
+  overflow: hidden;
+}
+.world .geo-dialog .earth {
+  max-height: 65vh;
+}
+@media (max-width: 900px) {
+  .world .geolayout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .world .geo-right .peerpanel {
+    flex: none;
+    height: 270px;
+  }
+}
+@media (max-width: 550px) {
+  .world .geotools,
+  .world .geofilters {
+    gap: 6px;
+  }
+  .world .geotools button,
+  .world .geofilters :is(input, select, button) {
+    font-size: 12px;
+    padding: 0 8px;
+  }
+  .world .geofilters input {
+    flex-basis: 100%;
+  }
+  .world .geofilters select {
+    max-width: 48%;
+    flex: 1 1 40%;
+  }
+  .world .geo-key {
+    gap: 8px;
+    font-size: 11px;
+  }
+  .world .geo-key em {
+    margin-left: 0;
+  }
+  .world .location-tip {
+    padding: 4px;
+    font-size: 10px;
+    top: 4px;
+    left: 4px;
+  }
+  .world .zoom-bar {
+    bottom: 3px;
+    left: 3px;
+  }
+  .world .zoom-bar button {
+    min-width: 28px;
+    height: 26px;
+  }
+}
+@media (min-width: 901px) {
+  .world .geo-right {
+    contain: size;
+  }
+  .world .geo-right .peerpanel {
+    flex: 1 1 0px;
+    min-height: 0;
+  }
+}
+.world .origin-controls {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin: 0 0 14px;
+  color: #acbdce;
+  font-size: 12px;
+}
+.origin-controls span:first-child {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: #e2ecf7;
+  font-size: 13px;
+  font-weight: 650;
+  margin-right: 4px;
+}
+.origin-controls i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  background: #92caff;
+  transform: rotate(45deg);
+  box-shadow: 0 0 10px #86bdfbb0;
+}
+.origin-controls .clear-origin {
+  color: #a8bacd;
+  padding: 6px;
+}
+.origin-controls button[aria-pressed="true"] {
+  background: #16423d;
+}
+.world .earth[data-pinning="true"] g {
+  cursor: crosshair;
+}
+.world .map-routes,
+.world .map-routes g,
+.world .origin-mark {
+  pointer-events: none;
+}
+.map-routes .route {
+  color: #4defd6;
+}
+.map-routes .danger,
+.earth .risk-dot {
+  color: #ff415b;
+  filter: drop-shadow(0 0 3px #ff153add);
+}
+.map-routes .travel {
+  animation: route-flow 3.6s linear infinite;
+}
+.map-routes .danger .travel {
+  animation-duration: 2.3s;
+}
+.earth .risk-dot .marker-halo {
+  animation: warning-halo 1.9s ease-in-out infinite alternate;
+}
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -100;
+  }
+}
+@keyframes warning-halo {
+  from {
+    fill-opacity: 0.15;
+    stroke-opacity: 0.55;
+  }
+  to {
+    fill-opacity: 0.6;
+    stroke-opacity: 1;
+  }
+}
+.still .earth .travel,
+.still .earth .marker-halo,
+.earth[data-paused="true"] .travel,
+.earth[data-paused="true"] .marker-halo {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .earth .travel,
+  .earth .risk-dot .marker-halo {
+    animation: none;
+  }
+}
+.world .geo-key span:nth-child(2):before {
+  background: #ff415b;
+  box-shadow: 0 0 7px #ff345b;
+}
+.world .geo-key span:nth-child(3):before {
+  background: #92caff;
+  transform: rotate(45deg);
+  border-radius: 0;
+}
+.world .peerpanel .peer:not([data-alert="0"]) {
+  box-shadow: inset 3px 0 #ff415b;
+  background: #36182455;
+}
+.world .peerpanel .peer:not([data-alert="0"]) strong {
+  color: #ff8594;
+}
+.world .origin-controls .auto-origin {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #c3d5e2;
+  font-size: 13px;
+  cursor: pointer;
+}
+.world .origin-controls .auto-origin input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
